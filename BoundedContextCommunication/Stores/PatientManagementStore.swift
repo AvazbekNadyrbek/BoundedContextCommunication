@@ -26,6 +26,8 @@ class PatientManagementStore {
         self.patients.first(where: { $0.id == id })
     }
     
+
+    
     func allergyByPatientId(_ patientId: UUID) async throws -> [Allergy] {
         let allergies: [Allergy] = try await self.httpClient.request(.allergies(patientId))
         return allergies
